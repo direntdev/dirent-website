@@ -2,7 +2,7 @@ import {
   QuestionMarkCircleIcon,
   CheckCircleIcon,
   StarIcon,
-} from "@heroicons/react/solid";
+} from "@heroicons/react/24/solid";
 
 export const RoadmapIcon = (props: {
   type: "done" | "milestone" | "planned" | "maybe";

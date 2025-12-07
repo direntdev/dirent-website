@@ -1,7 +1,7 @@
 import { BackgroundLight } from "../components/backgroundLight";
 import { Layout } from "../components/layout";
 import type { NextPage } from "next";
-import { CheckIcon } from "@heroicons/react/solid";
+import { CheckIcon } from "@heroicons/react/24/solid";
 
 const tiers = [
   {

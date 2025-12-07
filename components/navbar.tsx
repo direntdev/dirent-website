@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Disclosure, Menu, Transition } from "@headlessui/react";
-import { MenuIcon, XIcon } from "@heroicons/react/outline";
+import { Disclosure } from "@headlessui/react";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { routes } from "../utils/routes";
 
 const navbarButtons = [routes.roadmap, routes.pricing, routes.docs];
@@ -15,8 +15,7 @@ export const Navbar = () => {
             <div className="flex h-16 items-center justify-between">
               {/* Logo */}
               <div className="flex-shrink-0">
-                <Link href="/">
-                  <a className="flex items-center gap-2 font-mono text-2xl">
+                <Link href="/" className="flex items-center gap-2 font-mono text-2xl">
                     <Image
                       alt="Dirent"
                       src={"/logo.png"}
@@ -26,7 +25,6 @@ export const Navbar = () => {
                     <span className="font-mono font-bold uppercase text-white">
                       dirent
                     </span>
-                  </a>
                 </Link>
               </div>
               {/* Button */}
@@ -46,9 +44,9 @@ export const Navbar = () => {
                 <Disclosure.Button className="inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
                   <span className="sr-only">Open main menu</span>
                   {open ? (
-                    <XIcon className="block h-6 w-6" aria-hidden="true" />
+                    <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
                   ) : (
-                    <MenuIcon className="block h-6 w-6" aria-hidden="true" />
+                    <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
                   )}
                 </Disclosure.Button>
               </div>

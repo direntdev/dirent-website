@@ -1,6 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-skin-dark: rgb(20 40 80);
+  --color-skin-medium: rgb(40 60 100);
+  --color-skin-light: rgb(55 75 115);
+  --color-skin-accent: rgb(0 220 220);
+}
 
 @layer base {
   :root {

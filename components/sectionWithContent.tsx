@@ -1,11 +1,11 @@
 import Link from "next/link";
-import "react-image-lightbox/style.css";
+import type { ReactNode } from "react";
 
 export const SectionWithContent = (props: {
   header: string;
   description: string;
   contentPosition: "left" | "right";
-  renderContent: () => JSX.Element;
+  renderContent: () => ReactNode;
   className?: string;
   href?: string;
 }) => {
@@ -31,8 +31,8 @@ export const SectionWithContent = (props: {
         <h3 className="section-header">{header}</h3>
         <p className="text-lg">{description}</p>
         {href && (
-          <Link href={href}>
-            <a className="text-blue-500">Learn more</a>
+          <Link href={href} className="text-blue-500">
+            Learn more
           </Link>
         )}
       </div>

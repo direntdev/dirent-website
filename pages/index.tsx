@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BackgroundLight } from "../components/backgroundLight";
 import { Layout } from "../components/layout";
 import { MainSection } from "../components/mainSection";
@@ -11,7 +12,7 @@ import { IntroVideo } from "../components/IntroVideo";
 const middleSections: {
   header: string;
   description: string;
-  renderContent: () => JSX.Element;
+  renderContent: () => ReactNode;
   href?: string;
 }[] = [
   {
@@ -76,8 +77,8 @@ const Home: NextPage = () => {
             className={`relative items-center space-y-3 px-6 pb-12 text-center`}
           >
             <p className="text-lg">{"Want more? Check our roadmap!"}</p>
-            <Link href={routes.roadmap.href}>
-              <a className="text-blue-500">Learn more</a>
+            <Link href={routes.roadmap.href} className="text-blue-500">
+              Learn more
             </Link>
           </div>
         </div>
