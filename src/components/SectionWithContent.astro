@@ -1,0 +1,33 @@
+---
+interface Props {
+  header: string;
+  description: string;
+  contentPosition: "left" | "right";
+  href?: string;
+  class?: string;
+}
+
+const { header, description, contentPosition, href, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "relative items-center text-center md:grid md:grid-flow-row-dense md:grid-cols-2 md:gap-8",
+    className,
+  ]}
+>
+  <div class:list={["relative space-y-3", contentPosition === "left" ? "md:col-start-1" : "md:col-start-2"]}>
+    <h2 class="section-header">{header}</h2>
+    <p class="text-lg">{description}</p>
+    {
+      href && (
+        <a href={href} class="text-blue-400 hover:text-blue-300">
+          Learn more<span class="sr-only"> about {header}</span>
+        </a>
+      )
+    }
+  </div>
+  <div class="mx-auto md:order-last">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,31 @@
+---
+import bars3 from "heroicons/24/outline/bars-3.svg?raw";
+import xMark from "heroicons/24/outline/x-mark.svg?raw";
+import check from "heroicons/24/solid/check.svg?raw";
+import checkCircle from "heroicons/24/solid/check-circle.svg?raw";
+import play from "heroicons/24/solid/play.svg?raw";
+import questionMarkCircle from "heroicons/24/solid/question-mark-circle.svg?raw";
+import star from "heroicons/24/solid/star.svg?raw";
+
+const icons = {
+  bars3,
+  xMark,
+  check,
+  checkCircle,
+  play,
+  questionMarkCircle,
+  star,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = "" } = Astro.props;
+const svg = icons[name].replace("<svg", `<svg class="${className}"`);
+---
+
+<Fragment set:html={svg} />
