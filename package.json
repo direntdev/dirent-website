@@ -10,8 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "pnpm build && wrangler dev",
-    "deploy": "pnpm build && wrangler deploy",
+    "preview": "astro preview",
+    "deploy": "pnpm build && cf deploy dist",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write ."
@@ -25,8 +25,8 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.7",
     "@biomejs/biome": "^2.6.10",
+    "cf": "^1.1.0",
     "heroicons": "^2.2.0",
-    "typescript": "^5.9.3",
-    "wrangler": "^4.173.1"
+    "typescript": "^5.9.3"
   }
 }
