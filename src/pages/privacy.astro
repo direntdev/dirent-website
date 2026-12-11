@@ -1,0 +1,36 @@
+---
+import BackgroundLight from "../components/BackgroundLight.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Privacy Policy" description="Privacy policy for the Dirent file manager.">
+  <div class="relative mx-auto max-w-5xl px-6 py-12">
+    <div class="pointer-events-none absolute inset-0">
+      <BackgroundLight class="top-[100px] left-[100px] h-[200px] w-[350px] -rotate-5 bg-skin-accent/20" />
+      <BackgroundLight class="top-[300px] left-[600px] h-[200px] w-[350px] rotate-25 bg-skin-accent/20" />
+      <BackgroundLight class="top-[400px] left-[200px] h-[200px] w-[350px] -rotate-15 bg-skin-accent/20" />
+    </div>
+    <article class="relative space-y-8">
+      <h1 class="section-header">Privacy Policy for Dirent</h1>
+      <p class="text-xl font-bold">Effective Date: 2023-12-28</p>
+      <h2 class="font-bold">Introduction</h2>
+      <p>We respect your privacy. Our app is designed for offline use and does not share your data.</p>
+      <h2 class="font-bold">Data Collection and Use</h2>
+      <p>
+        The only thing that we store is the app state in a local file to be able to restore it to
+        where you left off after you restart the app. This includes the currently open folder paths
+        and selected file names, the history of visited folders (for the Navigate to Recent
+        feature), and the user settings. This data is stored on your device and is not shared.
+      </p>
+      <h2 class="font-bold">Changes to This Policy</h2>
+      <p>We may update this policy and will notify you of significant changes.</p>
+      <h2 class="font-bold">Contact Information</h2>
+      <p>
+        For any questions, please contact us at <a
+          class="text-blue-400 hover:text-blue-300"
+          href="mailto:contact@dirent.dev">contact@dirent.dev</a
+        >.
+      </p>
+    </article>
+  </div>
+</Layout>

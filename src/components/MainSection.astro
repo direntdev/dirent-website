@@ -1,0 +1,25 @@
+---
+import { appStoreUrl } from "../routes";
+import CompositeLogo from "./CompositeLogo.astro";
+---
+
+<div class="text-center lg:grid lg:grid-flow-row-dense lg:grid-cols-[1fr_400px] lg:gap-8 lg:text-left">
+  <div class="mx-auto w-full max-w-[400px] lg:col-start-2">
+    <CompositeLogo />
+  </div>
+  <div>
+    <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:mt-5 sm:text-6xl lg:mt-6 xl:text-6xl">
+      <span class="block">File management</span>
+      <span class="block pb-3 text-skin-accent sm:pb-5">redefined</span>
+    </h1>
+    <p class="text-base sm:text-xl lg:text-lg xl:text-xl">
+      Simple and extensible tool for everyday use that supercharges users. Optimize your workflows
+      with keyboard-first navigation and manage your files with confidence and ease.
+    </p>
+    <div class="mt-10 flex items-center justify-center sm:mt-16 lg:block">
+      <a href={appStoreUrl} class="inline-block">
+        <img width="200" height="67" src="/mac-app-store.svg" alt="Download on the Mac App Store" />
+      </a>
+    </div>
+  </div>
+</div>

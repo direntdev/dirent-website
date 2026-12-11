@@ -1,0 +1,49 @@
+---
+import { getImage, Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+const full = await getImage({ src, format: "webp", quality: 85 });
+---
+
+<dirent-lightbox class="block">
+  <button type="button" class="cursor-zoom-in" aria-label={`Enlarge: ${alt}`}>
+    <Image
+      class="super-shadow"
+      src={src}
+      alt={alt}
+      widths={[670, 1340]}
+      sizes="(min-width: 768px) 670px, 100vw"
+      format="webp"
+    />
+  </button>
+  <dialog
+    class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/80"
+    aria-label={alt}
+  >
+    <img
+      src={full.src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      class="max-h-[95vh] max-w-[95vw] cursor-zoom-out object-contain"
+    />
+  </dialog>
+</dirent-lightbox>
+
+<script>
+  class DirentLightbox extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector("dialog");
+      this.querySelector("button")?.addEventListener("click", () => dialog?.showModal());
+      // Clicking anywhere (image or backdrop) closes it; Esc works natively.
+      dialog?.addEventListener("click", () => dialog.close());
+    }
+  }
+  customElements.define("dirent-lightbox", DirentLightbox);
+</script>

@@ -1,0 +1,125 @@
+---
+import BackgroundLight from "../components/BackgroundLight.astro";
+import Icon from "../components/Icon.astro";
+import Layout from "../layouts/Layout.astro";
+import { appStoreUrl } from "../routes";
+
+const tiers = [
+  {
+    name: "Free",
+    price: "$0",
+    priceDescription: "Free forever",
+    showAppStore: true,
+    features: [
+      [
+        "File Management",
+        "Copy, move, rename, duplicate, delete files/folders with precision. Quickly create new files and folders.",
+      ],
+      ["Quick Navigation", "Jump to open, recent, and favorite locations effortlessly."],
+      ["Command Palette", "Execute functions seamlessly from a central control point."],
+      [
+        "Customization",
+        "Choose between Light and Dark themes, personalize keybindings and toolbar.",
+      ],
+      [
+        "Search and Filters",
+        "Quickly select and filter files. Perform advanced searches using regex and more.",
+      ],
+      ["Seamless Previews", "Preview documents, images, videos, music, and PDFs with ease."],
+      [
+        "System Integration",
+        "Open files/folders seamlessly in Finder, Terminal, and other system apps. Compress and extract archives.",
+      ],
+    ],
+  },
+  {
+    name: "Pro Pack",
+    price: "$25",
+    priceDescription: "In-app purchase",
+    showAppStore: false,
+    features: [
+      ["Everything in Free", "Retain the functionality of the Free version."],
+      [
+        "Custom Commands",
+        "Craft your own commands for seamless app integration or tailored tasks.",
+      ],
+      [
+        "iCloud Integration",
+        "Access and manage your files across devices with iCloud integration.",
+      ],
+      [
+        "Undo-Redo with History",
+        "Navigate through your file operations with the power of undo-redo.",
+      ],
+      ["More Themes and Theme Editor", "Personalize with more themes and a theme editor."],
+      ["Plugin Support", "Expand functionality through integrated plugins."],
+      ["Smart Batch Rename Files", "Utilize intelligent renaming for multiple files in one go."],
+      [
+        "Archive Inspection and Editing",
+        "Inspect and edit archives just like regular directories.",
+      ],
+    ],
+  },
+];
+---
+
+<Layout title="Pricing">
+  <div class="relative mx-auto max-w-5xl px-6 py-12 text-center">
+    <div class="pointer-events-none absolute inset-0">
+      <BackgroundLight class="top-[200px] left-0 h-[400px] w-[500px] -rotate-45 bg-skin-accent/20" />
+      <BackgroundLight class="top-[350px] left-1/3 h-[200px] w-[500px] -rotate-20 bg-skin-accent/20" />
+      <BackgroundLight class="top-[500px] left-[50px] h-[200px] w-[150px] bg-skin-accent/30" />
+    </div>
+    <div class="space-y-8">
+      <div class="section-container flex flex-col items-center justify-center">
+        <h1 class="section-header">Pricing</h1>
+        <p class="max-w-md text-xl lg:max-w-4xl">
+          The free version is fully functional and Ad-Free. For enhanced features, seamless
+          productivity, and an extended toolkit, upgrade to Pro.
+        </p>
+      </div>
+      <div class="mx-auto grid max-w-md grid-cols-1 gap-8 lg:max-w-4xl lg:grid-cols-2">
+        {
+          tiers.map((tier) => (
+            <div class="flex flex-col justify-between rounded-2xl bg-skin-dark p-8 shadow-xl ring-1 ring-skin-accent/50 sm:p-10">
+              <div>
+                <h2 class="text-left text-4xl font-bold tracking-tight text-skin-accent">
+                  {tier.name}
+                </h2>
+                <div class="mt-2 flex items-center gap-x-4">
+                  <span class="text-5xl font-bold tracking-tight">{tier.price}</span>
+                  <span class="text-base/7 font-semibold text-gray-200">
+                    {tier.priceDescription}
+                  </span>
+                </div>
+                <ul role="list" class="mt-10 space-y-4 text-sm/6">
+                  {tier.features.map(([name, description]) => (
+                    <li class="flex gap-x-3">
+                      <Icon name="check" class="h-6 w-5 flex-none text-skin-accent" />
+                      <div class="text-left">
+                        <div class="font-bold">{name}</div>
+                        <div class="text-sm text-gray-300">{description}</div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {tier.showAppStore && (
+                <div class="mt-10 flex items-center justify-center">
+                  <a href={appStoreUrl}>
+                    <img
+                      src="/mac-app-store.svg"
+                      alt="Download on the Mac App Store"
+                      width="200"
+                      height="67"
+                    />
+                  </a>
+                </div>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Layout>

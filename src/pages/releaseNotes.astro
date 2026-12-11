@@ -1,0 +1,59 @@
+---
+// Single source of truth: the same text file is also served raw at /releaseNotes.txt.
+import raw from "../../public/releaseNotes.txt?raw";
+import BackgroundLight from "../components/BackgroundLight.astro";
+import Layout from "../layouts/Layout.astro";
+
+type Section = { heading: string | null; items: string[] };
+type Release = { version: string; sections: Section[] };
+
+const headingPattern = /^(Announcement|New Features|Features|Bugs|Bug Fixes|Windows):?$/;
+
+const releases: Release[] = [];
+for (const line of raw.split(/\r?\n/).map((l) => l.trim())) {
+  if (!line) continue;
+  if (/^v\d+\.\d+\.\d+/.test(line)) {
+    releases.push({ version: line, sections: [] });
+    continue;
+  }
+  const release = releases.at(-1);
+  if (!release) continue;
+  const heading = headingPattern.exec(line);
+  if (heading) {
+    release.sections.push({ heading: heading[1], items: [] });
+    continue;
+  }
+  if (release.sections.length === 0) release.sections.push({ heading: null, items: [] });
+  release.sections.at(-1)?.items.push(line);
+}
+---
+
+<Layout title="Release Notes" description="Release notes for every version of Dirent.">
+  <div class="relative mx-auto max-w-3xl px-6 py-12">
+    <div class="pointer-events-none absolute inset-0">
+      <BackgroundLight class="top-[100px] left-[100px] h-[200px] w-[350px] -rotate-5 bg-skin-accent/20" />
+    </div>
+    <div class="relative space-y-10">
+      <h1 class="section-header text-center">Release Notes</h1>
+      {
+        releases.map((release) => (
+          <section id={release.version} class="rounded-2xl bg-skin-dark/60 p-6 ring-1 ring-skin-accent/30">
+            <h2 class="font-mono text-2xl font-bold text-skin-accent">
+              <a href={`#${release.version}`}>{release.version}</a>
+            </h2>
+            {release.sections.map((section) => (
+              <div class="mt-4">
+                {section.heading && <h3 class="font-semibold text-gray-200">{section.heading}</h3>}
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-gray-300">
+                  {section.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

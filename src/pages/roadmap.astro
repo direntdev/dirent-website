@@ -1,0 +1,73 @@
+---
+import BackgroundLight from "../components/BackgroundLight.astro";
+import Icon, { type IconName } from "../components/Icon.astro";
+import Layout from "../layouts/Layout.astro";
+
+type EventType = "done" | "milestone" | "planned" | "maybe";
+
+const timeline: { content: string; date: string; type: EventType }[] = [
+  { content: "Alpha running on Windows and MacOS", date: "Q3 2021", type: "done" },
+  { content: "Custom keyboard shortcuts", date: "Q1 2022", type: "done" },
+  { content: "Command palette", date: "Q1 2022", type: "done" },
+  { content: "Preserve app state", date: "Q2 2022", type: "done" },
+  { content: "Custom toolbar", date: "Q2 2022", type: "done" },
+  { content: "Quick Navigation", date: "Q2 2022", type: "done" },
+  { content: "Custom Commands", date: "Q3 2022", type: "done" },
+  { content: "Dark and light themes", date: "Q3 2022", type: "done" },
+  { content: "Managing archives", date: "Q1 2023", type: "done" },
+  { content: "Preview documents, images, videos, music, and PDFs", date: "Q2 2023", type: "done" },
+  { content: "Beta release for MacOS", date: "Q4 2023", type: "milestone" },
+  { content: "Advanced search popup with regex expressions", date: "Q4 2023", type: "done" },
+  { content: "Drag and drop files from and into the app", date: "Q4 2023", type: "done" },
+  { content: "Release for MacOS", date: "Q1 2024", type: "milestone" },
+  { content: "Beta release for Windows", date: "Q1 2024", type: "planned" },
+  { content: "Theme editor", date: "Planned", type: "planned" },
+  { content: "Undo-Redo with History", date: "Planned", type: "planned" },
+  { content: "Plugin Support", date: "Planned", type: "planned" },
+  { content: "iCloud Integration", date: "Planned", type: "planned" },
+];
+
+const icons: Record<EventType, { name: IconName; class: string; label: string }> = {
+  done: { name: "checkCircle", class: "text-green-500", label: "Done" },
+  milestone: { name: "star", class: "text-orange-500", label: "Milestone" },
+  planned: { name: "checkCircle", class: "text-blue-500", label: "Planned" },
+  maybe: { name: "questionMarkCircle", class: "text-gray-500", label: "Maybe" },
+};
+---
+
+<Layout title="Roadmap">
+  <div class="relative mx-auto max-w-3xl px-6 py-12 text-center">
+    <div class="pointer-events-none absolute inset-0">
+      <BackgroundLight class="top-[200px] left-0 h-[400px] w-[500px] -rotate-45 bg-skin-accent/20" />
+      <BackgroundLight class="top-[350px] left-1/3 h-[200px] w-[500px] -rotate-20 bg-skin-accent/20" />
+      <BackgroundLight class="top-[500px] left-[50px] h-[200px] w-[150px] bg-skin-accent/30" />
+    </div>
+    <div class="space-y-8">
+      <div class="section-container">
+        <h1 class="section-header">Roadmap</h1>
+        <p class="text-xl">This roadmap is subject to change.</p>
+      </div>
+      <ul role="list" class="-mb-8">
+        {
+          timeline.map((event, index) => (
+            <li class="relative pb-8">
+              {index !== timeline.length - 1 && (
+                <span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-white" aria-hidden="true" />
+              )}
+              <div class="relative flex space-x-3">
+                <span class="flex size-8 items-center justify-center rounded-full bg-white">
+                  <Icon name={icons[event.type].name} class={icons[event.type].class} />
+                  <span class="sr-only">{icons[event.type].label}</span>
+                </span>
+                <div class="flex min-w-0 flex-1 justify-between space-x-4 pt-1">
+                  <p class="text-left">{event.content}</p>
+                  <p class="text-right whitespace-nowrap text-skin-accent">{event.date}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="super-shadow relative mx-auto flex w-fit max-w-full flex-row overflow-hidden rounded-md">
+  <video
+    class="relative h-auto max-w-full"
+    width="640"
+    height="360"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="none"
+    poster="/thumbnail.png"
+  >
+    <source src="/thumbnail.mp4" type="video/mp4" />
+  </video>
+  <a
+    href="https://www.youtube.com/watch?v=FcsEduCef5o"
+    class="absolute z-10 flex size-full cursor-pointer flex-row items-center justify-center hover:bg-black/25"
+  >
+    <span class="sr-only">Watch the Dirent intro video on YouTube</span>
+    <div class="relative grid content-center rounded-full">
+      <div class="absolute size-10 place-self-center bg-black"></div>
+      <Icon name="play" class="z-10 size-20 place-self-center" />
+    </div>
+  </a>
+</div>

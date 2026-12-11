@@ -1,0 +1,84 @@
+---
+import appAll from "../assets/app-all.png";
+import commandPalette from "../assets/command-palette.png";
+import extensible from "../assets/extensible.png";
+import secure from "../assets/secure.png";
+import BackgroundLight from "../components/BackgroundLight.astro";
+import IntroVideo from "../components/IntroVideo.astro";
+import LightboxImage from "../components/LightboxImage.astro";
+import MainSection from "../components/MainSection.astro";
+import SectionWithContent from "../components/SectionWithContent.astro";
+import Layout from "../layouts/Layout.astro";
+import { routes } from "../routes";
+
+const sections = [
+  {
+    header: "Cross platform",
+    description:
+      "Dirent is already operational on MacOS and is coming soon to Windows. It offers a consistent user experience across different operating systems while seamlessly leveraging native system APIs.",
+    image: appAll,
+    alt: "Dirent running on macOS and Windows",
+  },
+  {
+    header: "Command Palette",
+    description:
+      "Experience the robust command palette you've come to appreciate. Every function within Dirent is easily accessible via the command palette, eliminating the need to memorize shortcuts.",
+    href: "https://docs.dirent.dev/files-and-directories/navigation",
+    image: commandPalette,
+    alt: "Dirent command palette",
+  },
+  {
+    header: "Fast and Secure",
+    description:
+      "Enjoy a visually appealing, responsive Web UI that works in tandem with high-performance native code for file management. Rest assured, Dirent operates entirely offline; your data never leaves your device.",
+    href: "https://docs.dirent.dev/security/permissions",
+    image: secure,
+    alt: "Dirent architecture overview",
+  },
+  {
+    header: "Configurable and Extensible",
+    description:
+      "Personalize Dirent by designing your own themes and keyboard shortcuts. Implement custom commands for unique system interactions and app integration. Stay tuned for our upcoming plugin system.",
+    href: "https://docs.dirent.dev/customization/key-bindings",
+    image: extensible,
+    alt: "Dirent custom commands and themes",
+  },
+];
+---
+
+<Layout>
+  <div class="relative">
+    <div class="pointer-events-none absolute inset-0 mx-auto max-w-5xl px-6 py-12">
+      <BackgroundLight class="top-[200px] left-0 h-[400px] w-[500px] -rotate-45 bg-skin-accent/20" />
+      <BackgroundLight class="top-[350px] left-1/3 h-[200px] w-[500px] -rotate-20 bg-skin-accent/20" />
+      <BackgroundLight class="top-[500px] left-[50px] h-[200px] w-[150px] bg-skin-accent/30" />
+    </div>
+    <div class="mx-auto max-w-5xl px-6 py-12">
+      <MainSection />
+    </div>
+    {
+      sections.map((section, index) => (
+        <div class={index % 2 === 0 ? "bg-skin-light/50" : "bg-skin-medium"}>
+          <SectionWithContent
+            class="mx-auto max-w-5xl px-6 py-12"
+            contentPosition={index % 2 === 0 ? "right" : "left"}
+            header={section.header}
+            description={section.description}
+            href={section.href}
+          >
+            <LightboxImage src={section.image} alt={section.alt} />
+          </SectionWithContent>
+        </div>
+      ))
+    }
+    <div class="bg-skin-light/50">
+      <div class="mx-auto px-9 py-12">
+        <IntroVideo />
+      </div>
+      <div class="relative items-center space-y-3 px-6 pb-12 text-center">
+        <p class="text-lg">Want more? Check our roadmap!</p>
+        <a href={routes.roadmap.href} class="text-blue-400 hover:text-blue-300">Learn more</a>
+      </div>
+    </div>
+  </div>
+</Layout>

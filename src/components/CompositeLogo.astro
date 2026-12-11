@@ -1,0 +1,32 @@
+---
+// Five stacked logo layers (outer/inner alternating) that spin in a staggered wave.
+const layers = [
+  { kind: "outer", delaySec: 1.6 },
+  { kind: "inner", delaySec: 1.2 },
+  { kind: "outer", delaySec: 0.8 },
+  { kind: "inner", delaySec: 0.4 },
+  { kind: "outer", delaySec: 0 },
+] as const;
+---
+
+<div class="relative flex aspect-square size-full items-center justify-center" aria-hidden="true">
+  {
+    layers.map((layer, index) => (
+      <img
+        alt=""
+        src={layer.kind === "outer" ? "/logo-outter.svg" : "/logo-inner.svg"}
+        class:list={[
+          "absolute size-3/4",
+          layer.kind === "outer"
+            ? "spin-z rounded-[15%]"
+            : "spin-z-reverse rounded-[22%] bg-gray-900/50",
+        ]}
+        style={{
+          right: `${(index + 1) * 6}%`,
+          transform: "perspective(15cm) rotateY(-45deg)",
+          animationDelay: `${layer.delaySec}s`,
+        }}
+      />
+    ))
+  }
+</div>
